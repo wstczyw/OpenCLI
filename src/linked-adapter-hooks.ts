@@ -356,7 +356,9 @@ export function createLinkedAdapterRegistrar(deps: LinkedAdapterRegistrarDeps = 
     async registerRoot(targetPath: string): Promise<void> {
       let realDir: string;
       try {
-        const resolved = await fs.promises.realpath(path.resolve(targetPath));
+        // Same realpath as isLocationInsideLinkedRoots and Node's loader: the promises
+        // variant is native and expands Windows 8.3 short names, so roots never match.
+        const resolved = fs.realpathSync(path.resolve(targetPath));
         const stat = await fs.promises.stat(resolved);
         realDir = normalizeFsPath(stat.isDirectory() ? resolved : path.dirname(resolved));
       } catch {
