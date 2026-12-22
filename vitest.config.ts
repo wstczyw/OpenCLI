@@ -41,6 +41,7 @@ const adapterTests = collectAdapterTestPartition();
 
 export default defineConfig({
   test: {
+    globalSetup: ['tests/global-setup.ts'],
     projects: [
       {
         test: {
